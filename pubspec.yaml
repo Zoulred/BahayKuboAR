@@ -1,0 +1,60 @@
+name: ar_capstone2
+description: A Flutter app for Bahay Kubo AR Experiences.
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  video_player: ^2.8.1
+  camera: ^0.10.5+2
+  permission_handler: ^11.0.1
+  audioplayers: ^6.5.1
+  http: ^1.1.0
+  image_picker: ^1.1.2
+  vector_math: ^2.1.4
+  flutter_3d_controller: ^2.0.2
+  webview_flutter: ^4.4.2
+  lottie: ^3.3.2
+  pdf: ^3.11.3
+  printing: ^5.9.1
+  shared_preferences: ^2.5.3
+  flutter_tts: ^4.2.3
+  qr_flutter: ^4.2.0
+  url_launcher: ^6.1.11
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/video/tutorial3tomato.mp4
+    - assets/video/t2.mp4
+    - assets/video/t3.mp4
+    - assets/video/sitaw.mp4
+    - assets/video/tutorial1talong.mp4
+    - assets/video/tutorial2sibuyas.mp4
+    - assets/models/sitaw.glb
+    - assets/models/talongt.glb
+    - assets/models/sibuyas.glb
+    - assets/audio/bahay.mp3
+   
