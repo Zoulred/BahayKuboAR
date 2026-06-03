@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ar_capstone2/utils/database_viewer.dart';
-import 'package:ar_capstone2/utils/database_helper.dart';
-import 'package:ar_capstone2/screen/leaderboardScreen.dart'; // Add this import
+import 'package:ar_capstone2/utils/ARDatabaseSQLviewer.dart';
+import 'package:ar_capstone2/utils/ARDatabaseSQL.dart';
+import 'package:ar_capstone2/screen/ARLeaderboardScreen.dart'; // Add this import
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -102,7 +102,7 @@ class _AdminDashboardState extends State<AdminDashboard>
             ),
             Tab(
               child: Text(
-                'Database',
+                'User Directory',
                 style: TextStyle(color: Colors.white),
               ),
             ),
@@ -193,7 +193,7 @@ class _AdminDashboardState extends State<AdminDashboard>
               mainAxisSpacing: 16,
               children: [
                 _buildDashboardCard(
-                  'View Database',
+                  'View Directory', 
                   Icons.storage,
                   Colors.blue,
                   () {

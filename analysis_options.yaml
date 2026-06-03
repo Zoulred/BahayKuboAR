@@ -12,6 +12,8 @@ analyzer:
     use_build_context_synchronously: ignore
     avoid_print: ignore
     depend_on_referenced_packages: ignore
+    empty_statements: ignore
+    unused_field: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

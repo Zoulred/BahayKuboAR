@@ -1,9 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:ar_capstone2/services/audio_service.dart';
-import 'screen/loading_screen.dart'; // Import the loading screen
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:ar_capstone2/services/ARAudioservice.dart';
+import 'screen/ARLoginRegister.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await _initializeSupabase();
+
   runApp(const MyApp());
+}
+
+Future<void> _initializeSupabase() async {
+  try {
+    await Supabase.initialize(
+      url: 'https://rqvszmgiqeslwytcdchc.supabase.co',
+      anonKey:
+          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxdnN6bWdpcWVzbHd5dGNkY2hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzNDA5NzcsImV4cCI6MjA3NzkxNjk3N30.iF7R6tWvzgz7708xwpQQ7KAxYHSD2kWXSOPQH34cbOE',
+    );
+    print('✅ Supabase initialized successfully');
+  } catch (e) {
+    print('❌ Supabase initialization failed: $e');
+    rethrow;
+  }
 }
 
 class MyApp extends StatefulWidget {
@@ -21,6 +40,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _initializeAudio();
+    _checkSupabaseConnection();
   }
 
   @override
@@ -39,7 +59,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         _audioService.pauseBackgroundMusic();
         break;
       case AppLifecycleState.resumed:
-        if (!_audioService.isPlaying) {
+        if (!_audioService.isPlaying && !_audioService.isTTSActive) {
           _audioService.resumeBackgroundMusic();
         }
         break;
@@ -48,16 +68,28 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         _audioService.pauseBackgroundMusic();
         break;
       case AppLifecycleState.hidden:
-        // TODO: Handle this case.
         break;
     }
   }
 
   Future<void> _initializeAudio() async {
-    // Wait a bit for the app to initialize
-    await Future.delayed(const Duration(seconds: 1));
-    await _audioService.playBackgroundMusic();
-    await _audioService.setVolume(0.5); // Set to 50% volume
+    try {
+      await Future.delayed(const Duration(seconds: 1));
+      await _audioService.playBackgroundMusic();
+      await _audioService.setVolume(0.5);
+    } catch (e) {
+      print('❌ Audio initialization failed: $e');
+    }
+  }
+
+  Future<void> _checkSupabaseConnection() async {
+    try {
+      final supabase = Supabase.instance.client;
+      await supabase.from('profiles').select('count').limit(1);
+      print('✅ Supabase connection test successful');
+    } catch (e) {
+      print('❌ Supabase connection test failed: $e');
+    }
   }
 
   @override
@@ -67,9 +99,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       theme: ThemeData(
         primarySwatch: Colors.green,
         visualDensity: VisualDensity.adaptivePlatformDensity,
+        useMaterial3: true,
       ),
-      home: const LoadingScreen(
-          user: {}), // Set LoadingScreen as first screen with empty user data
+      home: const LoginRegisterScreen(),
       debugShowCheckedModeBanner: false,
     );
   }
